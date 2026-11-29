@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ChevronDown, Download, Mail } from "lucide-react";
 import NeuralCanvas from "@/components/NeuralCanvas";
 import { Corners, GithubIcon, LinkedinIcon } from "@/components/ui";
-import { profile, stats, ticker } from "@/data/resume";
-import { useClock, useCountUp, useInView, useScramble } from "@/hooks";
+import { profile, ticker } from "@/data/resume";
+import { useClock, useScramble } from "@/hooks";
 
 function RoleRotator() {
   const [i, setI] = useState(0);
@@ -21,87 +21,65 @@ function RoleRotator() {
   );
 }
 
-function Stat({ value, suffix, label, decimals = 0, delay }: {
-  value: number;
-  suffix: string;
-  label: string;
-  decimals?: number;
-  delay: number;
-}) {
-  const [ref, inView] = useInView<HTMLDivElement>();
-  const n = useCountUp(value, inView, 1600 + delay);
-  return (
-    <div ref={ref}>
-      <p className="font-display text-[1.7rem] font-bold leading-none tracking-tight text-fog md:text-3xl">
-        {n.toFixed(decimals)}
-        <span className="text-signal">{suffix}</span>
-      </p>
-      <p className="mono-tag mt-2 text-[10px]">{label}</p>
-    </div>
-  );
-}
-
-function OperatorCard() {
+function PortraitCard() {
   const clock = useClock(profile.timezone);
-  const rows: { k: string; v: React.ReactNode }[] = [
-    {
-      k: "Status",
-      v: (
-        <span className="flex items-center gap-1.5 text-pulse">
-          <span className="dot-live h-1.5 w-1.5 rounded-full bg-pulse" /> AVAILABLE
-        </span>
-      ),
-    },
-    { k: "Location", v: <span>{profile.location}</span> },
-    { k: "Coords", v: <span className="text-mist">{profile.coordinates}</span> },
-    { k: "Local time", v: <span className="tabular-nums text-signal">{clock} <span className="text-dim">CET</span></span> },
-    { k: "Current", v: <span>{profile.current}</span> },
-  ];
   return (
-    <div className="float-slow hud panel relative w-full max-w-sm p-6 backdrop-blur-md">
+    <div className="w-full max-w-md">
+      <div className="hud panel relative overflow-hidden p-4 backdrop-blur-md">
       <Corners />
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between px-1">
         <p className="mono-tag text-[10px]">Operator profile</p>
         <span className="chip">v2.6</span>
       </div>
 
-      <div className="mt-5 flex items-center gap-4">
-        <div className="relative h-20 w-20 shrink-0">
-          <span className="spin-slow absolute inset-0 rounded-full border border-dashed border-signal/50" />
-          <span className="absolute inset-[7px] rounded-full border border-edge bg-raised" />
-          <span className="grad-text absolute inset-0 flex items-center justify-center font-display text-2xl font-bold">
-            {profile.initials}
-          </span>
-        </div>
-        <div>
-          <p className="font-display text-lg font-bold leading-tight text-fog">{profile.name}</p>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
+      <div className="relative mt-4 overflow-hidden rounded-xl border border-edge">
+        <img
+          src={profile.photo}
+          alt={`Portrait of ${profile.name}`}
+          className="aspect-[4/5] w-full object-cover"
+          loading="lazy"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss/85 via-transparent to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-5">
+          <p className="font-display text-xl font-bold leading-tight text-fog">{profile.name}</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
             {profile.title}
           </p>
-          <p className="mt-1 font-mono text-[10px] text-dim">{profile.subtitle}</p>
+          <p className="mt-1 font-mono text-[10px] text-mist">{profile.subtitle}</p>
         </div>
       </div>
 
-      <div className="mt-5">
-        {rows.map((r) => (
-          <div key={r.k} className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5 last:border-0">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">{r.k}</span>
-            <span className="text-right font-mono text-xs text-fog">{r.v}</span>
-          </div>
-        ))}
+      <div className="mt-4">
+        <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Status</span>
+          <span className="flex items-center gap-1.5 font-mono text-xs text-pulse">
+            <span className="dot-live h-1.5 w-1.5 rounded-full bg-pulse" /> AVAILABLE
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Location</span>
+          <span className="text-right font-mono text-xs text-fog">{profile.location}</span>
+        </div>
+        <div className="flex items-center justify-between gap-3 py-2.5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Local time</span>
+          <span className="text-right font-mono text-xs tabular-nums text-signal">
+            {clock} <span className="text-dim">CET</span>
+          </span>
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1.5">
-        {["LLM", "RAG", "MLOps", "Edge", "5G"].map((t) => (
+        {["LLM", "RAG", "Python", "API", "Telecom"].map((t) => (
           <span key={t} className="chip">{t}</span>
         ))}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4">
         <div className="barcode h-7 w-full opacity-50" />
         <p className="mt-2 font-mono text-[9.5px] tracking-[0.22em] text-dim">
-          ID SIG/AN-042 · FIELD RECORD 2015—2026
+          ID SIG/{profile.initials} · FIELD RECORD 2016—2026
         </p>
+      </div>
       </div>
     </div>
   );
@@ -116,7 +94,7 @@ export default function Hero() {
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-abyss" aria-hidden="true" />
 
-      <div className="shell relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="shell relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
         <div>
           <div className="rise inline-flex items-center gap-2.5 rounded-full border border-pulse/30 bg-pulse/10 px-3.5 py-1.5" style={{ animationDelay: "40ms" }}>
             <span className="dot-live h-2 w-2 rounded-full bg-pulse text-pulse" />
@@ -164,15 +142,15 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="rise mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-edge/60 pt-7 sm:grid-cols-4" style={{ animationDelay: "560ms" }}>
-            {stats.map((s, i) => (
-              <Stat key={s.label} value={s.value} suffix={s.suffix} label={s.label} decimals={s.decimals} delay={i * 120} />
-            ))}
+          <div className="rise mt-12 border-t border-edge/60 pt-7" style={{ animationDelay: "560ms" }}>
+            <p className="max-w-xl font-mono text-[12.5px] leading-relaxed text-dim">
+              <span className="text-pulse">$</span> {profile.tagline}
+            </p>
           </div>
         </div>
 
         <div className="rise hidden justify-self-end md:flex lg:pl-6" style={{ animationDelay: "520ms" }}>
-          <OperatorCard />
+          <PortraitCard />
         </div>
       </div>
 

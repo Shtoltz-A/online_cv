@@ -27,11 +27,13 @@ function PrintHeader() {
         {profile.title} — {profile.subtitle} · {profile.tagline}
       </p>
       <p className="mt-2 font-mono text-[11px]">
-        {profile.email} · {profile.phone} · {profile.location}
+        {[profile.email, profile.phone, profile.location].filter(Boolean).join(" · ")}
       </p>
       <p className="font-mono text-[11px]">
-        {profile.website.replace("https://", "")} · {profile.github.replace("https://", "")} ·{" "}
-        {profile.linkedin.replace("https://www.", "")}
+        {[profile.website, profile.github, profile.linkedin]
+          .filter(Boolean)
+          .map((u) => u.replace(/^https?:\/\/(www\.)?/, ""))
+          .join(" · ")}
       </p>
     </div>
   );

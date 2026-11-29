@@ -4,6 +4,7 @@ import { useScrollProgressRef } from "@/hooks";
 
 function TimelineItem({ role, index }: { role: Role; index: number }) {
   const meta = eraMeta[role.era];
+  const paragraphs = role.summary.split(/\n\s*\n/);
   return (
     <li>
       <Reveal delay={index * 60} className="relative pl-10 md:pl-12">
@@ -29,10 +30,14 @@ function TimelineItem({ role, index }: { role: Role; index: number }) {
             </div>
           </div>
 
-          <p className="mt-3 text-sm leading-relaxed text-mist">{role.blurb}</p>
+          {paragraphs.map((p, i) => (
+            <p key={i} className={i === 0 ? "mt-3 text-sm leading-relaxed text-mist" : "mt-3 text-sm leading-relaxed text-mist"}>
+              {p}
+            </p>
+          ))}
 
           <ul className="mt-4 space-y-2.5">
-            {role.points.map((pt) => (
+            {role.highlights.map((pt) => (
               <li key={pt} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-mist">
                 <span className="mt-[3px] shrink-0 text-[10px]" style={{ color: meta.color }}>▸</span>
                 <span>{pt}</span>
@@ -40,9 +45,14 @@ function TimelineItem({ role, index }: { role: Role; index: number }) {
             ))}
           </ul>
 
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {role.stack.map((t) => (
-              <span key={t} className="chip">{t}</span>
+          <div className="mt-5 space-y-2">
+            {Object.entries(role.stack).map(([group, items]) => (
+              <div key={group} className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">{group}</span>
+                {items.map((t) => (
+                  <span key={t} className="chip">{t}</span>
+                ))}
+              </div>
             ))}
           </div>
         </article>
@@ -53,6 +63,10 @@ function TimelineItem({ role, index }: { role: Role; index: number }) {
 
 export default function Experience() {
   const [trackRef, barRef] = useScrollProgressRef<HTMLDivElement>();
+  const eras = [...new Set(experience.map((r) => r.era))];
+  const years = experience.map((r) => r.period.match(/\d{4}/)?.[0] ?? "").filter(Boolean);
+  const firstYear = years[years.length - 1];
+  const lastYear = years[0];
   return (
     <Section
       id="experience"
@@ -60,17 +74,19 @@ export default function Experience() {
       eyebrow="Career"
       title={
         <>
-          A decade of <span className="grad-text">shipping.</span>
+          From field audits to <span className="grad-text">LLM pipelines.</span>
         </>
       }
-      lede="Four roles, three disciplines, one habit: leaving every system more reliable than I found it."
+      lede="Four roles, two industries, one habit: automate the tedious and keep the deployments boring."
     >
       <Reveal>
         <div className="mb-10 flex flex-wrap items-center gap-2.5">
-          <EraBadge color={eraMeta.ai.color} label={eraMeta.ai.label} />
-          <EraBadge color={eraMeta.software.color} label={eraMeta.software.label} />
-          <EraBadge color={eraMeta.telecom.color} label={eraMeta.telecom.label} />
-          <span className="mono-tag ml-auto hidden text-[10px] md:block">Timeline · 2015 → 2026</span>
+          {eras.map((e) => (
+            <EraBadge key={e} color={eraMeta[e].color} label={eraMeta[e].label} />
+          ))}
+          <span className="mono-tag ml-auto hidden text-[10px] md:block">
+            Timeline · {firstYear} → {lastYear}
+          </span>
         </div>
       </Reveal>
 

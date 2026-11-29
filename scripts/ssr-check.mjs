@@ -15,10 +15,11 @@ try {
   const markers = [
     'id="top"', 'id="about"', 'id="experience"', 'id="skills"',
     'id="projects"', 'id="education"', 'id="contact"',
-    "Operator profile", "TelcoOps Copilot", "RAN Sentinel", "Edge Inference Gateway",
-    "Pulseboard", "Synapse Labs", "Waveform Telecom", "Craftbase Systems",
-    "Nordicell Networks", "KTH Royal Institute", "hello@alexnovak.dev",
-    "Download CV", "Open mail draft", "Capability spectrum", "Operating principles",
+    "Operator profile", "Andrii Dmytriiev", "Orange France", "RESONANCE",
+    "TDF", "Sade Telecom", "Advanced RAG", "Université de Montpellier", "andrii.dmytriiev@gmail.com",
+    "Advanced Multi-Format RAG System", "Agentic Python-to-Rust Converter", "Outside of work",
+    "/images/portrait.jpg", "hallucinate less",
+    "Download CV", "Open mail draft", "Operating principles",
     "Send a message", "All signals reserved",
   ];
   const missing = markers.filter((m) => !html.includes(m));

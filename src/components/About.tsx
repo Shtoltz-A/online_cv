@@ -33,7 +33,7 @@ function Terminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-amp/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-pulse/80" />
         </div>
-        <span className="font-mono text-[11px] text-dim">alex@prod: ~/cv</span>
+        <span className="font-mono text-[11px] text-dim">andrii@prod: ~/cv</span>
         <Signal size={13} className="text-signal/70" />
       </div>
       <div className="min-h-[268px] p-5 font-mono text-[12.5px] leading-[1.9]">
@@ -75,26 +75,30 @@ export default function About() {
         <div>
           <Reveal>
             <p className="text-[15px] leading-relaxed text-mist">
-              I started in telecom — LTE deployments, SIP traces and KPI dashboards where{" "}
-              <span className="text-fog">“five nines” wasn't a slogan</span>. Then I spent years building the
-              software those networks ran on: billing pipelines, real-time dashboards, distributed services
-              that paged you when they blinked.
+              I started in the telecom field in 2016 — first running FTTH post-deployment for{" "}
+              <span className="text-fog">Orange as head of the post-deployment department</span>, then managing
+              radio network deployment projects for Free Mobile at TDF. Same instinct in both seats:{" "}
+              <span className="text-fog">script the boring parts</span> — Python and VBA tools for tracking,
+              reporting and quality checks that used to eat whole days.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-mist">
-              Since 2019 I've been doing the same thing with models: taking ML from fragile notebooks to
-              systems with <span className="text-fog">SLOs, evals and on-call rotations</span>. Today I lead LLM
-              platform work at Synapse Labs — RAG, agents, inference economics — with a telecom engineer's
-              intolerance for downtime.
+              That pulled me into software proper: Python automation at RESONANCE, then since 2021 at{" "}
+              <span className="text-fog">Orange France</span>, building the automation modules mobile networks
+              run on. And alongside it, I bring LLMs into the engineering workflow itself — enterprise-hosted
+              open-source models via API, <span className="text-fog">multi-format advanced RAG</span> over dense
+              technical documentation, and agentic tooling like OpenCode to ship better software faster.
             </p>
           </Reveal>
 
           <Reveal delay={100}>
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <EraBadge color={eraMeta.telecom.color} label="'15 Telecom" />
+              <EraBadge color={eraMeta.telecom.color} label="'16 Field · FTTH" />
               <ArrowRight size={13} className="text-dim" />
-              <EraBadge color={eraMeta.software.color} label="'17 Software" />
+              <EraBadge color={eraMeta.telecom.color} label="'18 Deployment PM" />
               <ArrowRight size={13} className="text-dim" />
-              <EraBadge color={eraMeta.ai.color} label="'19 → AI" />
+              <EraBadge color={eraMeta.software.color} label="'19 Python × automation" />
+              <ArrowRight size={13} className="text-dim" />
+              <EraBadge color={eraMeta.ai.color} label="Now · LLM × RAG" />
             </div>
           </Reveal>
 

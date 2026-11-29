@@ -65,7 +65,7 @@ export default function Nav() {
               <Activity size={16} strokeWidth={2.4} />
             </span>
             <span className="font-mono text-sm font-semibold tracking-tight text-fog">
-              alex<span className="text-pulse">.novak</span>
+              andrii<span className="text-pulse">.dev</span>
               <span className="cursor-blink ml-0.5 inline-block h-3.5 w-[7px] translate-y-[2px] bg-pulse/90" />
             </span>
           </a>

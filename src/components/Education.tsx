@@ -1,6 +1,6 @@
-import { Award, GraduationCap, Languages, Mic } from "lucide-react";
+import { Award, Compass, GraduationCap, Languages } from "lucide-react";
 import { Reveal, Section } from "@/components/ui";
-import { certifications, community, education, languages } from "@/data/resume";
+import { certifications, education, funnyCards, interests, languages } from "@/data/resume";
 
 export default function Education() {
   return (
@@ -13,7 +13,7 @@ export default function Education() {
           Credentials & <span className="grad-text">foundations.</span>
         </>
       }
-      lede="Formally trained in communication systems; permanently enrolled in everything that ships."
+      lede="An electrical-engineering base, five languages, and what fills the rest of the week."
     >
       <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
@@ -92,17 +92,15 @@ export default function Education() {
             <div className="panel mt-5 p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-wave/40 bg-wave/10 text-wave">
-                  <Mic size={16} />
+                  <Compass size={16} />
                 </span>
-                <h3 className="font-display text-base font-bold text-fog">Community & speaking</h3>
+                <h3 className="font-display text-base font-bold text-fog">Outside of work</h3>
               </div>
               <ul className="mt-4 space-y-3.5">
-                {community.map((c) => (
+                {interests.map((c) => (
                   <li key={c.title} className="border-b border-edge/40 pb-3.5 last:border-0 last:pb-0">
                     <p className="text-[13.5px] font-semibold leading-snug text-fog">{c.title}</p>
-                    <p className="mt-1 font-mono text-[10.5px] text-dim">
-                      {c.where} · <span className="text-wave">{c.year}</span>
-                    </p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-mist">{c.text}</p>
                   </li>
                 ))}
               </ul>
@@ -110,13 +108,14 @@ export default function Education() {
           </Reveal>
 
           <Reveal delay={220}>
-            <blockquote className="panel mt-5 border-l-2 border-l-amp/70 p-6">
-              <p className="text-[14px] italic leading-relaxed text-mist">
-                “The network taught me that everything fails eventually. AI taught me that everything can
-                also learn. My job is making those two truths coexist.”
-              </p>
-              <p className="mono-tag mt-3 text-[9.5px]">— field notes, 2025</p>
-            </blockquote>
+            <div className="mt-5 space-y-5">
+              {funnyCards.map((q) => (
+                <blockquote key={q.author} className="panel border-l-2 border-l-amp/70 p-6">
+                  <p className="text-[14px] italic leading-relaxed text-mist">“{q.quote}”</p>
+                  <p className="mono-tag mt-3 text-[9.5px]">— {q.author}</p>
+                </blockquote>
+              ))}
+            </div>
           </Reveal>
         </div>
       </div>

@@ -132,7 +132,7 @@ export default function Contact() {
           Let's build something <span className="grad-text">that thinks.</span>
         </>
       }
-      lede="Open to senior AI engineering roles and selective consulting. Hard latency budgets and messy production ML especially welcome."
+      lede="Open to AI engineering roles and consulting projects. Messy production problems especially welcome."
     >
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal>
@@ -163,10 +163,12 @@ export default function Contact() {
               <Zap size={15} className="shrink-0 text-amp" />
               Replies within 24 hours, usually much faster
             </p>
-            <a href={profile.website} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-mist transition-colors hover:text-signal">
-              <Globe size={15} className="shrink-0 text-pulse" />
-              {profile.website.replace("https://", "")}
-            </a>
+            {profile.website && (
+              <a href={profile.website} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-mist transition-colors hover:text-signal">
+                <Globe size={15} className="shrink-0 text-pulse" />
+                {profile.website.replace("https://", "")}
+              </a>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">

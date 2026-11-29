@@ -1,8 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { ArrowUpRight, FolderOpen } from "lucide-react";
-import { cn } from "@/utils/cn";
 import { Corners, GithubIcon, Reveal, Section } from "@/components/ui";
-import { eraMeta, profile, projects, type Era, type Project } from "@/data/resume";
+import { profile, projects, type Project } from "@/data/resume";
 import { usePrefersReducedMotion } from "@/hooks";
 
 const accents = {
@@ -11,38 +10,6 @@ const accents = {
   amp: "#ffb454",
   wave: "#c98bff",
 } as const;
-
-type Filter = "all" | Era;
-
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "All builds" },
-  { id: "ai", label: "AI / ML" },
-  { id: "software", label: "Software" },
-  { id: "telecom", label: "Telecom" },
-];
-
-function Sparkline({ values, color, id }: { values: number[]; color: string; id: string }) {
-  const W = 140;
-  const H = 44;
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max - min || 1;
-  const pts = values.map((v, i) => {
-    const x = 2 + (i / (values.length - 1)) * (W - 6);
-    const y = H - 5 - ((v - min) / span) * (H - 12);
-    return [x, y] as const;
-  });
-  const line = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
-  const area = `${line} L${pts[pts.length - 1][0].toFixed(1)} ${H - 2} L2 ${H - 2} Z`;
-  const [lx, ly] = pts[pts.length - 1];
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-[130px] shrink-0 sm:w-[140px]" aria-hidden="true" id={id}>
-      <path d={area} fill={`${color}14`} />
-      <path d={line} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" pathLength={1} className="spark-path" />
-      <circle cx={lx} cy={ly} r="2.6" fill={color} />
-    </svg>
-  );
-}
 
 function ProjectCard({ p, index }: { p: Project; index: number }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -85,13 +52,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
           >
             <FolderOpen size={16} />
           </span>
-          <div className="flex flex-wrap gap-1.5">
-            {p.categories.map((c) => (
-              <span key={c} className="chip" style={{ color: eraMeta[c].color, borderColor: `${eraMeta[c].color}40` }}>
-                {c === "ai" ? "AI/ML" : c}
-              </span>
-            ))}
-          </div>
+          <span className="chip">AI / ML</span>
           <span className="ml-auto font-mono text-[11px] text-dim">{p.year}</span>
           <a
             href={p.repo}
@@ -106,7 +67,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
             href={p.link}
             target="_blank"
             rel="noreferrer"
-            aria-label={`${p.name} case study`}
+            aria-label={`${p.name} repository`}
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-edge text-mist transition-colors hover:border-signal/60 hover:text-signal"
           >
             <ArrowUpRight size={14} />
@@ -119,23 +80,13 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.16em]" style={{ color }}>
           {p.tagline}
         </p>
-        <p className="mt-2.5 text-[13px] leading-relaxed text-mist">{p.description}</p>
+        {p.description.split("\n\n").map((para) => (
+          <p key={para.slice(0, 24)} className="mt-2.5 text-[13px] leading-relaxed text-mist">
+            {para}
+          </p>
+        ))}
 
-        <div className="mt-5 flex items-end justify-between gap-4">
-          <div className="space-y-3">
-            {p.metrics.map((m) => (
-              <div key={m.label}>
-                <p className="font-display text-xl font-bold leading-none" style={{ color }}>
-                  {m.value}
-                </p>
-                <p className="mono-tag mt-1 text-[9px]">{m.label}</p>
-              </div>
-            ))}
-          </div>
-          <Sparkline values={p.spark} color={color} id={`spark-${p.id}`} />
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-1.5 border-t border-edge/50 pt-4">
+        <div className="mt-auto flex flex-wrap gap-1.5 border-t border-edge/50 pt-4">
           {p.stack.map((t) => (
             <span key={t} className="chip">{t}</span>
           ))}
@@ -146,51 +97,21 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 }
 
 export default function Projects() {
-  const [filter, setFilter] = useState<Filter>("all");
-  const shown = projects.filter((p) => filter === "all" || p.categories.includes(filter));
-  const countFor = (f: Filter) =>
-    f === "all" ? projects.length : projects.filter((p) => p.categories.includes(f)).length;
-
   return (
     <Section
       id="projects"
       index="04"
-      eyebrow="Selected work"
+      eyebrow="Projects"
       title={
         <>
-          Builds with <span className="grad-text">receipts.</span>
+          Two builds, both <span className="grad-text">open source.</span>
         </>
       }
-      lede="A few systems I'm proud of — each one measured after it shipped, not just before the demo."
+      lede="An advanced multi-format RAG toolkit and a multi-agent Python→Rust translator — both fully documented on GitHub: read the code, run it, extend it."
     >
       <Reveal>
-        <div className="no-print mb-8 flex flex-wrap items-center gap-2">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              aria-pressed={filter === f.id}
-              className={cn(
-                "rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300",
-                filter === f.id
-                  ? "border-signal/70 bg-signal/15 text-signal shadow-[0_0_18px_-6px_rgba(56,225,255,0.6)]"
-                  : "border-edge text-mist hover:border-signal/40 hover:text-fog"
-              )}
-            >
-              {f.label}
-              <span className="ml-1.5 opacity-60">{countFor(f.id)}</span>
-            </button>
-          ))}
-          <span className="mono-tag ml-auto hidden text-[10px] sm:block">
-            Showing {shown.length} / {projects.length}
-          </span>
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <div key={filter} className="grid gap-5 md:grid-cols-2">
-          {shown.map((p, i) => (
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map((p, i) => (
             <ProjectCard key={p.id} p={p} index={i} />
           ))}
         </div>
