@@ -5,6 +5,7 @@ import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Education from "@/components/Education";
+import Quotes from "@/components/Quotes";
 import Contact, { Footer } from "@/components/Contact";
 import { profile } from "@/data/resume";
 
@@ -59,6 +60,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Education />
+        <Quotes />
         <Contact />
       </main>
       <Footer />

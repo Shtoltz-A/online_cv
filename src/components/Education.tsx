@@ -1,6 +1,6 @@
 import { Award, Compass, GraduationCap, Languages } from "lucide-react";
 import { Reveal, Section } from "@/components/ui";
-import { certifications, education, funnyCards, interests, languages } from "@/data/resume";
+import { certifications, education, interests, languages } from "@/data/resume";
 
 export default function Education() {
   return (
@@ -99,22 +99,14 @@ export default function Education() {
               <ul className="mt-4 space-y-3.5">
                 {interests.map((c) => (
                   <li key={c.title} className="border-b border-edge/40 pb-3.5 last:border-0 last:pb-0">
-                    <p className="text-[13.5px] font-semibold leading-snug text-fog">{c.title}</p>
+                    <p className="text-[13.5px] font-semibold leading-snug text-fog">
+                      <span className="mr-1.5" aria-hidden="true">{c.emoji}</span>
+                      {c.title}
+                    </p>
                     <p className="mt-1 text-[13px] leading-relaxed text-mist">{c.text}</p>
                   </li>
                 ))}
               </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={220}>
-            <div className="mt-5 space-y-5">
-              {funnyCards.map((q) => (
-                <blockquote key={q.author} className="panel border-l-2 border-l-amp/70 p-6">
-                  <p className="text-[14px] italic leading-relaxed text-mist">“{q.quote}”</p>
-                  <p className="mono-tag mt-3 text-[9.5px]">— {q.author}</p>
-                </blockquote>
-              ))}
             </div>
           </Reveal>
         </div>

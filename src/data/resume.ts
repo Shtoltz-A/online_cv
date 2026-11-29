@@ -271,7 +271,14 @@ export const education = [
     degree: "Master 2 (M2) — Electrical Engineering, Electronics & Automation (EEA)",
     period: "2015",
     detail:
-      "Six-month end-of-studies engineering internship in power electronics at the PROMES-CNRS laboratory: designed an electronic board (charge controller) built around a DC-DC converter with MPPT control, and studied lead-acid battery charging techniques.",
+      "Final year of the EEA engineering track: power electronics, energy conversion, control systems and embedded electronics, capped by a six-month engineering internship in a CNRS laboratory.",
+  },
+  {
+    school: "PROMES-CNRS Laboratory — end-of-studies engineering internship",
+    degree: "Power Electronics — 6 months, Montpellier",
+    period: "2015",
+    detail:
+      "Designed an electronic board (charge controller) built around a DC-DC converter with MPPT control, and studied the different charging techniques for lead-acid batteries.",
   },
   {
     school: "Donetsk National Technical University",
@@ -296,31 +303,36 @@ export const certifications = [
 ];
 
 export const languages = [
-  { name: "Ukrainian", level: "Native", dots: 5 },
+  { name: "English", level: "Fluent", dots: 5 },
+  { name: "French", level: "Fluent", dots: 5 },
+  { name: "Spanish", level: "Professional (B2)", dots: 4 },
   { name: "Russian", level: "Native", dots: 5 },
-  { name: "French", level: "Fluent", dots: 4 },
-  { name: "English", level: "Fluent", dots: 4 },
-  { name: "Spanish", level: "Professional (B2)", dots: 3 },
+  { name: "Ukrainian", level: "Native", dots: 5 },
 ];
 
 export const interests = [
   {
+    emoji: "📚",
     title: "Books",
     text: "Classic literature and books with a philosophical bent — and long, intellectual conversations about them.",
   },
   {
+    emoji: "🧘",
     title: "Worldview",
     text: "Closest to secular Buddhism.",
   },
   {
+    emoji: "🏃",
     title: "Sport",
     text: "Running, walking, and hiking in the mountains.",
   },
   {
+    emoji: "🌍",
     title: "Travel",
     text: "Continuing to explore the world — discovering new cultures and new ideas.",
   },
   {
+    emoji: "🪗",
     title: "Music",
     text: "I play the bayan — the Russian button accordion.",
   },
