@@ -41,7 +41,7 @@ function PortraitCard() {
           />
           <span
             className="iris-glow"
-            style={{ "--x": "54%", "--y": "25.5%" } as CSSProperties}
+            style={{ "--x": "54.6%", "--y": "23.5%" } as CSSProperties}
             aria-hidden="true"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss/85 via-transparent to-transparent" />
