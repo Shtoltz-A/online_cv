@@ -142,7 +142,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="rise hidden justify-self-end md:flex" style={{ animationDelay: "520ms" }}>
+        <div className="rise flex justify-center lg:justify-self-end" style={{ animationDelay: "520ms" }}>
           <PortraitCard />
         </div>
       </div>
