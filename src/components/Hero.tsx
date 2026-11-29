@@ -24,62 +24,49 @@ function RoleRotator() {
 function PortraitCard() {
   const clock = useClock(profile.timezone);
   return (
-    <div className="w-full max-w-[26rem]">
+    <div className="w-full max-w-[24rem]">
       <div className="hud panel relative overflow-hidden p-4 backdrop-blur-md">
-      <Corners />
-      <div className="flex items-center justify-between px-1">
-        <p className="mono-tag text-[10px]">Operator profile</p>
-        <span className="chip">v2.6</span>
-      </div>
-
-      <div className="relative mt-4 overflow-hidden rounded-xl border border-edge">
-        <img
-          src={profile.photo}
-          alt={`Portrait of ${profile.name}`}
-          className="aspect-[4/5] w-full object-cover"
-          loading="lazy"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss/85 via-transparent to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-5">
-          <p className="font-display text-xl font-bold leading-tight text-fog">{profile.name}</p>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
-            {profile.title}
-          </p>
-          <p className="mt-1 font-mono text-[10px] text-mist">{profile.subtitle}</p>
+        <Corners />
+        <div className="flex items-center justify-between px-1">
+          <p className="mono-tag text-[10px]">Human Agent Profile</p>
+          <span className="chip">__version__: N/A</span>
         </div>
-      </div>
 
-      <div className="mt-4">
-        <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Status</span>
-          <span className="flex items-center gap-1.5 font-mono text-xs text-amp">
-            <span className="dot-live h-1.5 w-1.5 rounded-full bg-amp" /> WORK IN PROGRESS
-          </span>
+        <div className="relative mt-4 overflow-hidden rounded-xl border border-edge">
+          <img
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            className="aspect-[4/5] w-full object-cover"
+            loading="lazy"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss/85 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-5">
+            <p className="font-display text-xl font-bold leading-tight text-fog">{profile.name}</p>
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
+              {profile.title}
+            </p>
+            <p className="mt-1 font-mono text-[10px] text-mist">{profile.subtitle}</p>
+          </div>
         </div>
-        <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Location</span>
-          <span className="text-right font-mono text-xs text-fog">{profile.location}</span>
-        </div>
-        <div className="flex items-center justify-between gap-3 py-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Local time</span>
-          <span className="text-right font-mono text-xs tabular-nums text-signal">
-            {clock} <span className="text-dim">CET</span>
-          </span>
-        </div>
-      </div>
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {["LLM", "RAG", "Python", "API", "Telecom"].map((t) => (
-          <span key={t} className="chip">{t}</span>
-        ))}
-      </div>
-
-      <div className="mt-4">
-        <div className="barcode h-7 w-full opacity-50" />
-        <p className="mt-2 font-mono text-[9.5px] tracking-[0.22em] text-dim">
-          ID SIG/{profile.initials} · FIELD RECORD 2016—2026
-        </p>
-      </div>
+        <div className="mt-4">
+          <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Status</span>
+            <span className="flex items-center gap-1.5 font-mono text-xs text-amp">
+              <span className="dot-live h-1.5 w-1.5 rounded-full bg-amp" /> WORK IN PROGRESS
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Location</span>
+            <span className="text-right font-mono text-xs text-fog">{profile.location}</span>
+          </div>
+          <div className="flex items-center justify-between gap-3 py-2.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Local time</span>
+            <span className="text-right font-mono text-xs tabular-nums text-signal">
+              {clock} <span className="text-dim">CET</span>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   );

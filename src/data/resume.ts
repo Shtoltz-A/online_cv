@@ -19,7 +19,7 @@ export const profile = {
   initials: "AD",
   title: "AI Engineer",
   subtitle: "Applied AI × Software Engineering",
-  tagline: "AI apps that hallucinate less than your average demo.",
+  tagline: "🤖✅ The AI has approved this human agent for collaboration.",
   photo: "/images/portrait.jpg",
   roles: [
     "Applied AI Engineer",
