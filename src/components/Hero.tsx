@@ -24,7 +24,7 @@ function RoleRotator() {
 function PortraitCard() {
   const clock = useClock(profile.timezone);
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-xl">
       <div className="hud panel relative overflow-hidden p-4 backdrop-blur-md">
       <Corners />
       <div className="flex items-center justify-between px-1">
@@ -94,7 +94,7 @@ export default function Hero() {
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-abyss" aria-hidden="true" />
 
-      <div className="shell relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+      <div className="shell relative z-10 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <div className="rise inline-flex items-center gap-2.5 rounded-full border border-amp/30 bg-amp/10 px-3.5 py-1.5" style={{ animationDelay: "40ms" }}>
             <span className="dot-live h-2 w-2 rounded-full bg-amp text-amp" />
@@ -108,10 +108,11 @@ export default function Hero() {
           </p>
 
           <h1
-            className="rise mt-3 font-display text-[clamp(2.9rem,8.5vw,5.9rem)] font-bold leading-[0.98] tracking-tight whitespace-nowrap"
+            className="rise mt-3 font-display text-[clamp(2.4rem,6.2vw,4.8rem)] font-bold leading-[0.98] tracking-tight"
             style={{ animationDelay: "200ms" }}
           >
-            <span className="text-fog">{first}</span> <span className="grad-text">{last}</span>
+            <span className="block text-fog">{first}</span>
+            <span className="block grad-text">{last}</span>
           </h1>
 
           <div className="rise mt-5" style={{ animationDelay: "300ms" }}>
@@ -149,7 +150,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="rise hidden justify-self-end md:flex lg:pl-6" style={{ animationDelay: "520ms" }}>
+        <div className="rise hidden justify-self-end md:flex" style={{ animationDelay: "520ms" }}>
           <PortraitCard />
         </div>
       </div>
