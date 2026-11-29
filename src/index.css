@@ -224,16 +224,16 @@ body {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background: radial-gradient(circle, transparent 0 13%, #ff3d33 24%, #ff3d33 55%, transparent 72%);
+  background: radial-gradient(circle, transparent 0 13%, #0d3448 24%, #072629 55%, transparent 92%);
   mix-blend-mode: plus-lighter;
   opacity: 0;
   filter: blur(0.4px);
   pointer-events: none;
-  animation: iris-flash 6s ease-in-out infinite;
+  animation: iris-flash 12s ease-in-out infinite;
 }
 @keyframes iris-flash {
-  0%, 80% { opacity: 0; }
-  84%, 96% { opacity: 0.9; }
+  0%, 60% { opacity: 0; }
+  74%, 96% { opacity: 0.9; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
