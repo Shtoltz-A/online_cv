@@ -215,6 +215,34 @@ body {
   80%, 100% { transform: scale(1.9); opacity: 0; }
 }
 
+/* cyberpunk iris flash over the portrait (position via --x/--y in the component) */
+.iris-glow {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 4.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, transparent 0 20%, #38e1ff 42%, #55f28e 66%, transparent 74%);
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+  animation: iris-flash 7s ease-in-out infinite;
+}
+@keyframes iris-flash {
+  0%, 78% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); filter: blur(0.4px) hue-rotate(0deg); }
+  83% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); filter: blur(0.5px) hue-rotate(0deg); }
+  90% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.05); filter: blur(0.5px) hue-rotate(150deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15); filter: blur(0.4px) hue-rotate(250deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iris-glow { display: none; }
+}
+@media print {
+  .iris-glow { display: none; }
+}
+
 .hud {
   position: relative;
 }

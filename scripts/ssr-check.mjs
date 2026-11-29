@@ -15,10 +15,10 @@ try {
   const markers = [
     'id="top"', 'id="about"', 'id="experience"', 'id="skills"',
     'id="projects"', 'id="education"', 'id="quotes"', 'id="contact"',
-    "Operator profile", "Andrii Dmytriiev", "Orange France", "RESONANCE",
+    "Human Agent Profile", "Andrii Dmytriiev", "Orange France", "RESONANCE",
     "TDF", "Sade Telecom", "Advanced RAG", "Université de Montpellier", "andrii.dmytriiev@gmail.com",
     "Advanced Multi-Format RAG System", "Agentic Python-to-Rust Converter", "Outside of work",
-    "/images/portrait.jpg", "hallucinate less",
+    "/images/portrait.jpg", "approved this human agent",
     "Download CV", "Open mail draft", "Operating principles",
     "Send a message", "All signals reserved",
   ];

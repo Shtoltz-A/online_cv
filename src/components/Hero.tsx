@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowDown, ChevronDown, Download, Mail } from "lucide-react";
 import NeuralCanvas from "@/components/NeuralCanvas";
 import { Corners, GithubIcon, LinkedinIcon } from "@/components/ui";
@@ -32,12 +32,17 @@ function PortraitCard() {
           <span className="chip">__version__: N/A</span>
         </div>
 
-        <div className="relative mt-4 overflow-hidden rounded-xl border border-edge">
+        <div className="relative mt-4 isolate overflow-hidden rounded-xl border border-edge">
           <img
             src={profile.photo}
             alt={`Portrait of ${profile.name}`}
             className="aspect-[4/5] w-full object-cover"
             loading="lazy"
+          />
+          <span
+            className="iris-glow"
+            style={{ "--x": "54%", "--y": "25.5%" } as CSSProperties}
+            aria-hidden="true"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss/85 via-transparent to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5">
