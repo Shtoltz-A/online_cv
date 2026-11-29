@@ -232,8 +232,8 @@ body {
   animation: iris-flash 12s ease-in-out infinite;
 }
 @keyframes iris-flash {
-  0%, 60% { opacity: 0; }
-  74%, 96% { opacity: 0.9; }
+  0%, 70% { opacity: 0; }
+  79%, 96% { opacity: 0.9; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -475,7 +475,7 @@ body {
 
 @media print {
   @page {
-    margin: 13mm;
+    margin: 12mm 14mm;
   }
   html {
     scroll-padding-top: 0;
@@ -483,7 +483,9 @@ body {
   body {
     background: #fff !important;
   }
-  * {
+  *,
+  *::before,
+  *::after {
     color: #16202a !important;
     border-color: #d4dde3 !important;
     background: transparent !important;
@@ -491,14 +493,17 @@ body {
     text-shadow: none !important;
     animation: none !important;
     transition: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .no-print,
   .grain::after,
-  .print-hide {
+  .print-hide,
+  .hud-corner {
     display: none !important;
   }
   .print-only {
-    display: block !important;
+    display: flex !important;
   }
   .reveal,
   .rise,
@@ -510,26 +515,48 @@ body {
     max-width: 100% !important;
     padding: 0 !important;
   }
+
+  /* the on-screen hero is replaced by the print letterhead */
+  #top {
+    display: none !important;
+  }
+
+  /* tight, consistent section rhythm */
   section {
     padding: 14px 0 !important;
     min-height: 0 !important;
   }
+  .shell > .mt-10 {
+    margin-top: 14px !important;
+  }
+  .mono-tag {
+    margin-bottom: 6px !important;
+    font-size: 8.5pt !important;
+  }
+  h2 {
+    font-size: 16pt !important;
+    line-height: 1.15 !important;
+  }
+  h3 {
+    font-size: 10.5pt !important;
+  }
+
+  /* re-use two-column space instead of one long stack */
+  #skills .grid,
+  #education .grid,
+  #quotes .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
   .panel {
     border: 1px solid #d4dde3 !important;
-    break-inside: avoid;
+    padding: 10px 12px !important;
   }
   .grad-text {
     color: #0b7285 !important;
     -webkit-background-clip: initial;
     background: none !important;
-  }
-  .seg {
-    transform: none !important;
-    border: 1px solid #b9c6cf !important;
-  }
-  .seg.on {
-    background: #16202a !important;
-    border-color: #16202a !important;
   }
   .chip {
     border: 1px solid #c3ced6 !important;
@@ -539,6 +566,16 @@ body {
   }
   article,
   li {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .panel,
+  figure,
+  blockquote {
     break-inside: avoid;
   }
 }

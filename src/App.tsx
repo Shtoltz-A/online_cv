@@ -22,20 +22,27 @@ function Backdrop() {
 /* Clean letterhead shown only when printing / saving as PDF. */
 function PrintHeader() {
   return (
-    <div className="print-only mb-4 border-b border-edge pb-4">
-      <h1 className="font-display text-3xl font-bold">{profile.name}</h1>
-      <p className="mt-1 text-sm font-semibold">
-        {profile.title} — {profile.subtitle} · {profile.tagline}
-      </p>
-      <p className="mt-2 font-mono text-[11px]">
-        {[profile.email, profile.phone, profile.location].filter(Boolean).join(" · ")}
-      </p>
-      <p className="font-mono text-[11px]">
-        {[profile.website, profile.github, profile.linkedin]
-          .filter(Boolean)
-          .map((u) => u.replace(/^https?:\/\/(www\.)?/, ""))
-          .join(" · ")}
-      </p>
+    <div className="print-only mb-3 flex items-start justify-between gap-6 border-b border-edge pb-4">
+      <div>
+        <h1 className="font-display text-3xl font-bold">{profile.name}</h1>
+        <p className="mt-1 text-sm font-semibold">
+          {profile.title} — {profile.subtitle}
+        </p>
+        <p className="mt-2 font-mono text-[11px]">
+          {[profile.email, profile.phone, profile.location].filter(Boolean).join(" · ")}
+        </p>
+        <p className="font-mono text-[11px]">
+          {[profile.website, profile.github, profile.linkedin]
+            .filter(Boolean)
+            .map((u) => u.replace(/^https?:\/\/(www\.)?/, ""))
+            .join(" · ")}
+        </p>
+      </div>
+      <img
+        src={profile.photo}
+        alt=""
+        className="h-32 w-[6.4rem] shrink-0 rounded-lg object-cover object-top"
+      />
     </div>
   );
 }

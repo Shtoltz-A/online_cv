@@ -86,14 +86,14 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => window.print()}
+            <a
+              href={profile.pdf}
+              download
               className="btn btn-primary hidden px-4 py-2 text-[13px] sm:inline-flex"
             >
               <Download size={14} strokeWidth={2.5} />
               Download CV
-            </button>
+            </a>
             <button
               type="button"
               className="btn btn-ghost p-2.5 lg:hidden"
@@ -133,16 +133,14 @@ export default function Nav() {
               </a>
             ))}
             <div className="mt-6 flex items-center gap-3 px-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  window.print();
-                }}
+              <a
+                href={profile.pdf}
+                download
+                onClick={() => setOpen(false)}
                 className="btn btn-primary px-5 py-3 text-sm"
               >
                 <Download size={15} /> Download CV
-              </button>
+              </a>
               <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost p-3" aria-label="GitHub">
                 <GithubIcon size={17} />
               </a>

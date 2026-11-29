@@ -171,7 +171,7 @@ export default function Contact() {
             )}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 print:hidden">
             <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost px-5 py-2.5 text-[13px]">
               <GithubIcon size={15} /> GitHub
             </a>

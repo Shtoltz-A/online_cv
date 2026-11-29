@@ -21,6 +21,7 @@ export const profile = {
   subtitle: "Applied AI × Software Engineering",
   tagline: "🤖✅ The AI has approved this human agent for collaboration.",
   photo: "/images/portrait.jpg",
+  pdf: "/cv-andrii-dmytriiev.pdf", // placeholder PDF — replace the file in public/ when ready
   roles: [
     "Applied AI Engineer",
     "LLM Engineer",

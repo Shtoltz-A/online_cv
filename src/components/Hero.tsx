@@ -119,9 +119,9 @@ export default function Hero() {
             <a href="#experience" className="btn btn-primary px-6 py-3 text-sm">
               View experience <ArrowDown size={15} strokeWidth={2.5} />
             </a>
-            <button type="button" onClick={() => window.print()} className="btn btn-ghost px-6 py-3 text-sm">
+            <a href={profile.pdf} download className="btn btn-ghost px-6 py-3 text-sm">
               <Download size={15} /> Download CV
-            </button>
+            </a>
             <div className="ml-1 flex items-center gap-2">
               <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost p-3" aria-label="GitHub profile">
                 <GithubIcon size={16} />
