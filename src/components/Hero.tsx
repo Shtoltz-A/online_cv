@@ -24,7 +24,7 @@ function RoleRotator() {
 function PortraitCard() {
   const clock = useClock(profile.timezone);
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-[26rem]">
       <div className="hud panel relative overflow-hidden p-4 backdrop-blur-md">
       <Corners />
       <div className="flex items-center justify-between px-1">
