@@ -132,7 +132,7 @@ export default function Contact() {
           Let's build something <span className="grad-text">that thinks.</span>
         </>
       }
-      lede="Not on the job market — but always glad to talk shop about RAG, automation and messy production problems."
+      lede="On mission at Orange — no hurry to change that. Still glad to talk shop about RAG, automation and messy production problems."
     >
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal>

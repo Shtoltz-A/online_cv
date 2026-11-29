@@ -1,11 +1,11 @@
-import { BrainCircuit, Code2, Radio, Server, Zap } from "lucide-react";
+import { BrainCircuit, ClipboardList, Code2, Radio, Server } from "lucide-react";
 import { Reveal, Section } from "@/components/ui";
 import { skillGroups, type SkillGroup, type SkillGroupId } from "@/data/resume";
 
 const groupMeta: Record<SkillGroupId, { color: string; Icon: typeof Code2 }> = {
   ai: { color: "#55f28e", Icon: BrainCircuit },
   backend: { color: "#38e1ff", Icon: Server },
-  automation: { color: "#ffb454", Icon: Zap },
+  management: { color: "#ffb454", Icon: ClipboardList },
   telecom: { color: "#c98bff", Icon: Radio },
   frontend: { color: "#8b9bb0", Icon: Code2 },
 };

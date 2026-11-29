@@ -53,7 +53,7 @@ function PortraitCard() {
         <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Status</span>
           <span className="flex items-center gap-1.5 font-mono text-xs text-amp">
-            <span className="dot-live h-1.5 w-1.5 rounded-full bg-amp" /> NOT LOOKING
+            <span className="dot-live h-1.5 w-1.5 rounded-full bg-amp" /> WORK IN PROGRESS
           </span>
         </div>
         <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">

@@ -39,9 +39,9 @@ export const profile = {
   tzLabel: "CET · Toulouse",
   email: "andrii.dmytriiev@gmail.com",
   phone: "+33 6 00 00 00 00", // FAKE placeholder — replace with real phone (print header + vCard)
-  availability: "Not on the job market",
+  availability: "On mission at Orange",
   availabilityNote:
-    "Happily employed at Orange France — but good conversations about RAG, automation and production AI are always welcome",
+    "Currently driving automation and LLM projects at Orange France — good conversations about RAG, automation and production AI are always welcome",
   current: "Software & Automation Engineer @ Orange France",
   website: "https://andrii-dmytriiev.dev", // FAKE placeholder — not a real site yet
   github: "https://github.com/Shtoltz-A",
@@ -83,7 +83,7 @@ export const terminalLines: { kind: "cmd" | "out"; text: string }[] = [
   { kind: "cmd", text: "grep -c 'automated' career.log" },
   { kind: "out", text: "sade → tdf → resonance → orange · a decade of automating telecom" },
   { kind: "cmd", text: "./status --now" },
-  { kind: "out", text: "employed @ orange france — not looking, always happy to talk shop" },
+  { kind: "out", text: "on mission @ orange france — always happy to talk shop" },
 ];
 
 export const focusAreas: { icon: "brain" | "server" | "zap" | "radio"; title: string; text: string }[] = [
@@ -194,7 +194,7 @@ export const experience: Role[] = [
   },
 ];
 
-export type SkillGroupId = "ai" | "backend" | "automation" | "telecom" | "frontend";
+export type SkillGroupId = "ai" | "backend" | "management" | "telecom" | "frontend";
 
 export interface SkillGroup {
   id: SkillGroupId;
@@ -221,11 +221,13 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    id: "automation",
-    label: "Automation & Scripting",
+    id: "management",
+    label: "Project Management & Leadership",
     skills: [
-      "VBA", "Excel Automation", "CLI Tooling", "Monitoring & Reporting Tools",
-      "QGIS & Spatial Data", "ETL-style Pipelines",
+      "Technical Project Management", "Deployment Campaigns (FTTH · Radio)",
+      "Head of Post-Deployment Department", "MOE & Vendor Coordination",
+      "Planning, Risks & KPIs", "Snag Management", "Client Relations (Orange · Free Mobile)",
+      "Technical Reviews of Engineering Studies",
     ],
   },
   {
