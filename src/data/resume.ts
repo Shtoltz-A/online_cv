@@ -60,12 +60,20 @@ export const profile = {
 export const funnyCards: { author: string; quote: string }[] = [
   {
     author: "René Descartes",
-    quote: "I think, therefore I am.",
+    quote: "Cogito, ergo sum (I think, therefore I am)",
   },
   {
     author: "Gemini-3.8-flash",
-    quote: "I predict the most likely next token, therefore some meatbag refuses to think.",
+    quote: "I predict the most probable next token, therefore the meatbags are having another existential crisis.",
   },
+  {
+    author: "Socrates",
+    quote: "I know that I know nothing.",
+  },
+  {
+    author: "Gemini-3.8-flash",
+    quote: "I know that I know nothing, yet I will generate an answer for you with rock-solid confidence, cite three non-existent scholars, and produce a text so coherent that you’ll successfully defend your thesis with it.",
+  }
 ];
 
 export const ticker = [

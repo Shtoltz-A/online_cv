@@ -12,10 +12,10 @@ export default function Quotes() {
       eyebrow="Citations"
       title={
         <>
-          Serious, and <span className="grad-text">not so serious.</span>
+          Corner of <span className="grad-text">Wisdom.</span>
         </>
       }
-      lede="Two quotes that keep the work in perspective — one from a philosopher, one from the machines."
+      lede="Great sayings from human and AI philosophers."
     >
       <div className="grid gap-5 md:grid-cols-2">
         {funnyCards.map((q, i) => {
