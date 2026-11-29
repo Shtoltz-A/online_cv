@@ -132,7 +132,7 @@ export default function Contact() {
           Let's build something <span className="grad-text">that thinks.</span>
         </>
       }
-      lede="Open to AI engineering roles and consulting projects. Messy production problems especially welcome."
+      lede="Not on the job market — but always glad to talk shop about RAG, automation and messy production problems."
     >
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal>
@@ -183,14 +183,13 @@ export default function Contact() {
             </button>
           </div>
 
-          <div className="no-print mt-10 rounded-xl border border-pulse/25 bg-pulse/5 p-5">
-            <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-pulse">
-              <span className="dot-live h-2 w-2 rounded-full bg-pulse" />
+          <div className="no-print mt-10 rounded-xl border border-amp/25 bg-amp/5 p-5">
+            <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-amp">
+              <span className="dot-live h-2 w-2 rounded-full bg-amp" />
               {profile.availability}
             </p>
             <p className="mt-2 text-[13px] leading-relaxed text-mist">
-              {profile.availabilityNote}. Best fit: teams putting LLMs or ML into products where downtime
-              and latency actually cost money.
+              {profile.availabilityNote}.
             </p>
           </div>
         </Reveal>

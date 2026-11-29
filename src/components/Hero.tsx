@@ -52,8 +52,8 @@ function PortraitCard() {
       <div className="mt-4">
         <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">Status</span>
-          <span className="flex items-center gap-1.5 font-mono text-xs text-pulse">
-            <span className="dot-live h-1.5 w-1.5 rounded-full bg-pulse" /> AVAILABLE
+          <span className="flex items-center gap-1.5 font-mono text-xs text-amp">
+            <span className="dot-live h-1.5 w-1.5 rounded-full bg-amp" /> NOT LOOKING
           </span>
         </div>
         <div className="flex items-center justify-between gap-3 border-b border-edge/50 py-2.5">
@@ -96,10 +96,10 @@ export default function Hero() {
 
       <div className="shell relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
         <div>
-          <div className="rise inline-flex items-center gap-2.5 rounded-full border border-pulse/30 bg-pulse/10 px-3.5 py-1.5" style={{ animationDelay: "40ms" }}>
-            <span className="dot-live h-2 w-2 rounded-full bg-pulse text-pulse" />
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-pulse">
-              {profile.availability} · {profile.availabilityNote}
+          <div className="rise inline-flex items-center gap-2.5 rounded-full border border-amp/30 bg-amp/10 px-3.5 py-1.5" style={{ animationDelay: "40ms" }}>
+            <span className="dot-live h-2 w-2 rounded-full bg-amp text-amp" />
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-amp">
+              {profile.availability} · Toulouse, France
             </span>
           </div>
 

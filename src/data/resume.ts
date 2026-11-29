@@ -39,8 +39,9 @@ export const profile = {
   tzLabel: "CET · Toulouse",
   email: "andrii.dmytriiev@gmail.com",
   phone: "+33 6 00 00 00 00", // FAKE placeholder — replace with real phone (print header + vCard)
-  availability: "Available for select projects",
-  availabilityNote: "Freelance or full-time · Toulouse / remote",
+  availability: "Not on the job market",
+  availabilityNote:
+    "Happily employed at Orange France — but good conversations about RAG, automation and production AI are always welcome",
   current: "Software & Automation Engineer @ Orange France",
   website: "https://andrii-dmytriiev.dev", // FAKE placeholder — not a real site yet
   github: "https://github.com/Shtoltz-A",
@@ -82,7 +83,7 @@ export const terminalLines: { kind: "cmd" | "out"; text: string }[] = [
   { kind: "cmd", text: "grep -c 'automated' career.log" },
   { kind: "out", text: "sade → tdf → resonance → orange · a decade of automating telecom" },
   { kind: "cmd", text: "./status --now" },
-  { kind: "out", text: "available for select projects — toulouse / remote" },
+  { kind: "out", text: "employed @ orange france — not looking, always happy to talk shop" },
 ];
 
 export const focusAreas: { icon: "brain" | "server" | "zap" | "radio"; title: string; text: string }[] = [
@@ -193,7 +194,7 @@ export const experience: Role[] = [
   },
 ];
 
-export type SkillGroupId = "frontend" | "ai" | "backend";
+export type SkillGroupId = "ai" | "backend" | "automation" | "telecom" | "frontend";
 
 export interface SkillGroup {
   id: SkillGroupId;
@@ -203,19 +204,42 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    id: "frontend",
-    label: "Frontend",
-    skills: ["React / TypeScript", "Next.js & Vite"],
-  },
-  {
     id: "ai",
-    label: "AI",
-    skills: ["LLM", "Advanced RAG", "OpenAI API", "LiteLLM"],
+    label: "AI & LLM Engineering",
+    skills: [
+      "LLM Applications", "Advanced RAG", "Hybrid Retrieval (Vector + BM25)", "LLM Reranking",
+      "Contextual Retrieval", "Agentic Workflows", "LangChain", "OpenAI API", "Ollama",
+      "LiteLLM", "OpenRouter", "Embeddings & Vector DBs (Chroma)", "OpenCode",
+    ],
   },
   {
     id: "backend",
     label: "Software Engineering / Backend",
-    skills: ["Python", "SQL", "API"],
+    skills: [
+      "Python", "SQL", "REST APIs", "FastAPI", "JavaScript / TypeScript", "PostgreSQL",
+      "Rust", "Git / GitLab", "CI/CD", "Docker", "Code Review & Refactoring",
+    ],
+  },
+  {
+    id: "automation",
+    label: "Automation & Scripting",
+    skills: [
+      "VBA", "Excel Automation", "CLI Tooling", "Monitoring & Reporting Tools",
+      "QGIS & Spatial Data", "ETL-style Pipelines",
+    ],
+  },
+  {
+    id: "telecom",
+    label: "Telecom & Networks",
+    skills: [
+      "FTTH", "LTE / NR", "FH Links", "Radio Network Deployment", "OSS / CSON EdenNet",
+      "Nokia & Ericsson RAN", "QoS",
+    ],
+  },
+  {
+    id: "frontend",
+    label: "Frontend",
+    skills: ["React / TypeScript", "Vite", "Tailwind CSS", "Next.js"],
   },
 ];
 
