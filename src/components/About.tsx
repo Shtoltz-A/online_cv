@@ -67,84 +67,70 @@ export default function About() {
       eyebrow="Profile"
       title={
         <>
-          From packet cores to <span className="grad-text">parameter counts.</span>
+          From Physical Networks to <span className="grad-text">Intelligent Systems.</span>
         </>
       }
     >
       <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
           <Reveal>
-            <p className="text-[15px] leading-relaxed text-mist">
-              I started in the telecom field in 2016 — first running FTTH post-deployment for{" "}
-              <span className="text-fog">Orange as head of the post-deployment department</span>, then managing
-              radio network deployment projects for Free Mobile at TDF. Same instinct in both seats:{" "}
-              <span className="text-fog">script the boring parts</span> — Python and VBA tools for tracking,
-              reporting and quality checks that used to eat whole days.
+            <p className="text-[16px] leading-relaxed text-mist">
+              With a strong foundation in <strong>electrical engineering and automation</strong>{" "}
+              (Engineering Degree and Master 2 across several universities), I began my telecom career in
+              2016. I initially led FTTH post-deployment for Orange as <strong>department head</strong>, then
+              managed radio network deployment projects for Free Mobile at TDF. This first major role shaped
+              my growth as both a <strong>Python developer</strong> and a{" "}
+              <strong>technical project manager</strong>, laying the groundwork for my subsequent career
+              advancement
             </p>
-            <p className="mt-4 text-[15px] leading-relaxed text-mist">
-              That pulled me into software proper: Python automation at RESONANCE, then since 2021 at{" "}
-              <span className="text-fog">Orange France</span>, building the automation modules mobile networks
-              run on. And alongside it, I bring LLMs into the engineering workflow itself — enterprise-hosted
-              open-source models via API, <span className="text-fog">multi-format advanced RAG</span> over dense
-              technical documentation, and agentic tooling like OpenCode to ship better software faster.
+            <p className="mt-4 text-[16px] leading-relaxed text-mist">
+              This naturally led me into core <strong>software engineering</strong>, 
+              beginning with Python automation at RESONANCE and continuing at Orange France since 2021, 
+              where I develop the automation modules powering mobile networks. Alongside this, 
+              I integrate <strong>LLMs</strong> into the engineering workflow, leveraging enterprise-hosted open-source models via API, 
+              <strong> multi-format advanced RAG</strong> over dense technical documentation, and <strong>agentic tooling</strong> like OpenCode 
+              to accelerate software delivery.
             </p>
           </Reveal>
-
-          <Reveal delay={100}>
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <EraBadge color={eraMeta.telecom.color} label="'16 Field · FTTH" />
-              <ArrowRight size={13} className="text-dim" />
-              <EraBadge color={eraMeta.telecom.color} label="'18 Deployment PM" />
-              <ArrowRight size={13} className="text-dim" />
-              <EraBadge color={eraMeta.software.color} label="'19 Python × automation" />
-              <ArrowRight size={13} className="text-dim" />
-              <EraBadge color={eraMeta.ai.color} label="Now · LLM × RAG" />
-            </div>
-          </Reveal>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {focusAreas.map((f, i) => {
-              const { Icon, color } = focusIcons[f.icon];
-              return (
-                <Reveal key={f.title} delay={i * 80}>
-                  <div className="panel group h-full p-5 transition-colors duration-300 hover:border-signal/40">
-                    <span
-                      className="flex h-9 w-9 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:scale-110"
-                      style={{ color, borderColor: `${color}45`, background: `${color}12` }}
-                    >
-                      <Icon size={17} />
-                    </span>
-                    <h3 className="mt-3.5 font-display text-[15px] font-semibold text-fog">{f.title}</h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-mist">{f.text}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
         </div>
 
         <div>
           <Reveal delay={120}>
             <Terminal />
           </Reveal>
-          <Reveal delay={200}>
-            <div className="panel mt-4 p-5">
-              <p className="mono-tag text-[10px]">Operating principles</p>
-              <ul className="mt-3 space-y-2.5">
-                {[
-                  "Evals before vibes — measure everything.",
-                  "Latency is a feature; uptime is a promise.",
-                  "Boring deployments, exciting results.",
-                ].map((p) => (
-                  <li key={p} className="flex items-start gap-2.5 text-[13.5px] text-mist">
-                    <Check size={14} className="mt-0.5 shrink-0 text-pulse" strokeWidth={3} />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
         </div>
+      </div>
+
+      <Reveal delay={100}>
+        <div className="mt-7 flex flex-wrap items-center gap-2.5">
+          <EraBadge color={eraMeta.telecom.color} label="'16 · Field | FTTH" />
+          <ArrowRight size={13} className="text-dim" />
+          <EraBadge color={eraMeta.telecom.color} label="'18 · Telecom projects" />
+          <ArrowRight size={13} className="text-dim" />
+          <EraBadge color={eraMeta.software.color} label="'19 · Python | Automation" />
+          <ArrowRight size={13} className="text-dim" />
+          <EraBadge color={eraMeta.ai.color} label="Now · AI | LLM" />
+        </div>
+      </Reveal>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-4">
+        {focusAreas.map((f, i) => {
+          const { Icon, color } = focusIcons[f.icon];
+          return (
+            <Reveal key={f.title} delay={i * 80}>
+              <div className="panel group h-full p-5 transition-colors duration-300 hover:border-signal/40">
+                <span
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:scale-110"
+                  style={{ color, borderColor: `${color}45`, background: `${color}12` }}
+                >
+                  <Icon size={17} />
+                </span>
+                <h3 className="mt-3.5 font-display text-[15px] font-semibold text-fog">{f.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-mist">{f.text}</p>
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
     </Section>
   );

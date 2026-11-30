@@ -7,7 +7,7 @@
   --color-raised: #122031;
   --color-edge: #1c3242;
   --color-fog: #e9f4f6;
-  --color-mist: #94acbb;
+  --color-mist: #ceecff;
   --color-dim: #61798a;
   --color-signal: #38e1ff;
   --color-pulse: #55f28e;
@@ -37,6 +37,12 @@ body {
   color: var(--color-fog);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/* key terms inside prose */
+p strong {
+  color: var(--color-fog);
+  font-weight: 700;
 }
 
 ::selection {

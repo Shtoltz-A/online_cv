@@ -6,10 +6,13 @@
 
 export type Era = "ai" | "software" | "telecom";
 
-export const eraMeta: Record<Era, { label: string; color: string; text: string; border: string }> = {
-  ai: { label: "AI era", color: "#55f28e", text: "text-pulse", border: "border-pulse/40" },
-  software: { label: "Software era", color: "#38e1ff", text: "text-signal", border: "border-signal/40" },
-  telecom: { label: "Telecom era", color: "#ffb454", text: "text-amp", border: "border-amp/40" },
+export const eraMeta: Record<
+  Era,
+  { label: string; short: string; color: string; text: string; border: string }
+> = {
+  ai: { label: "AI era", short: "AI", color: "#55f28e", text: "text-pulse", border: "border-pulse/40" },
+  software: { label: "Software era", short: "Software", color: "#38e1ff", text: "text-signal", border: "border-signal/40" },
+  telecom: { label: "Telecom era", short: "Telecom", color: "#ffb454", text: "text-amp", border: "border-amp/40" },
 };
 
 export const profile = {
@@ -78,10 +81,9 @@ export const funnyCards: { author: string; quote: string }[] = [
 ];
 
 export const ticker = [
-  "Python", "VBA", "SQL", "REST APIs", "FastAPI", "JavaScript", "Advanced RAG",
+  "Python", "SQL", "REST APIs", "FastAPI", "JavaScript", "Advanced RAG",
   "LLM", "OpenAI API", "LangChain", "LiteLLM", "OpenCode", "Git",
-  "GitLab", "CI/CD", "Docker", "PostgreSQL", "QGIS", "OSS",
-  "CSON EdenNet", "LTE/NR", "FTTH", "QoS", "FH links", "Nokia", "Ericsson",
+  "GitLab", "CI/CD", "Docker", "PostgreSQL", "QoS", "Technical Projects",
 ];
 
 export const terminalLines: { kind: "cmd" | "out"; text: string }[] = [
@@ -92,7 +94,7 @@ export const terminalLines: { kind: "cmd" | "out"; text: string }[] = [
   { kind: "cmd", text: "grep -c 'automated' career.log" },
   { kind: "out", text: "sade → tdf → resonance → orange · a decade of automating telecom" },
   { kind: "cmd", text: "./status --now" },
-  { kind: "out", text: "on mission @ orange france — always happy to talk shop" },
+  { kind: "out", text: "on mission @ orange · opened for more advanced AI projects" },
 ];
 
 export const focusAreas: { icon: "brain" | "server" | "zap" | "radio"; title: string; text: string }[] = [
@@ -107,7 +109,8 @@ export interface Role {
   role: string;
   period: string;
   location: string;
-  era: Era;
+  /** Eras this role spans; the first one drives the card accents. */
+  eras: Era[];
   summary: string;
   highlights: string[];
   stack: Record<string, string[]>;
@@ -119,7 +122,7 @@ export const experience: Role[] = [
     company: "Orange France",
     period: "2021 — Present",
     location: "Balma, Occitania · Hybrid",
-    era: "ai",
+    eras: ["ai", "software"],
     summary:
       "Development and enhancement of software automation modules for mobile network management and optimization within the Nokia CSON EdenNet platform.\n\nAlongside traditional software engineering, leveraging enterprise-hosted open-source LLMs and AI-assisted development tools to improve software development workflows, code quality, and testing efficiency.",
     highlights: [
@@ -146,7 +149,7 @@ export const experience: Role[] = [
     company: "RESONANCE",
     period: "2019 — 2020",
     location: "Gratentour, Occitania",
-    era: "telecom",
+    eras: ["software", "telecom"],
     summary:
       "Developed Python automation tools and spatial data workflows to audit FTTH network engineering studies within Public Initiative Networks (RIP).",
     highlights: [
@@ -165,7 +168,7 @@ export const experience: Role[] = [
     company: "TDF",
     period: "2018 — 2019",
     location: "Toulouse, Occitania",
-    era: "telecom",
+    eras: ["telecom"],
     summary:
       "Managed radio network deployment projects (FH links and LTE sites) from kick-off to acceptance, maintaining continuous communication with partner engineering firms (MOE) and internal teams to keep projects on schedule and the client (Free Mobile) satisfied.\n\nAutomation was part of the job from day one: scripting repetitive project-management chores in Python and VBA so that tracking, reporting and document consolidation happened by script instead of by copy-paste.",
     highlights: [
@@ -176,8 +179,8 @@ export const experience: Role[] = [
       "Unblocked deployment issues with vendors and site owners to keep campaigns moving.",
     ],
     stack: {
-      "Project Management": ["Deployment projects", "MOE coordination", "Planning & tracking", "Risk management", "Client relations"],
-      "Scripting & Automation": ["Python", "VBA", "Excel automation", "Reporting"],
+      "Project Management": ["Deployment projects", "MOE coordination", "Planning & tracking", "Client relations"],
+      "Scripting & Automation": ["Python", "Excel automation", "Reporting"],
       Telecom: ["FH (radio links)", "LTE", "Radio networks", "Free Mobile"],
     },
   },
@@ -186,7 +189,7 @@ export const experience: Role[] = [
     company: "Sade Telecom (CDI)",
     period: "2016 — 2018",
     location: "Toulouse, Occitania",
-    era: "telecom",
+    eras: ["telecom"],
     summary:
       "Headed the post-deployment department for Orange's FTTH network: technical acceptance of engineering studies, snag management and follow-up through to service quality — as technical project manager between Orange, design offices and field crews, not just as an engineer.\n\nAutomated the management and monitoring of FTTH studies with Python and VBA, turning spot audits into systematic quality checks.",
     highlights: [
@@ -196,7 +199,7 @@ export const experience: Role[] = [
       "Defined and tracked QoS indicators for delivered networks, reporting progress to Orange.",
     ],
     stack: {
-      "Project Management": ["Post-deployment operations", "Team coordination", "Quality gates", "Snag management"],
+      "Project Management": ["Post-deployment operations", "Team coordination", "Quality gates", "Defect management"],
       "Scripting & Automation": ["Python", "VBA", "Monitoring tools"],
       Telecom: ["FTTH", "QoS", "SQL", "IPON"],
     },
@@ -235,7 +238,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       "Technical Project Management", "Deployment Campaigns (FTTH · Radio)",
       "Head of Post-Deployment Department", "MOE & Vendor Coordination",
-      "Planning, Risks & KPIs", "Snag Management", "Client Relations (Orange · Free Mobile)",
+      "Planning, Risks & KPIs", "Issue Management", "Client Relations",
       "Technical Reviews of Engineering Studies",
     ],
   },

@@ -3,7 +3,8 @@ import { EraBadge, Reveal, Section } from "@/components/ui";
 import { useScrollProgressRef } from "@/hooks";
 
 function TimelineItem({ role, index }: { role: Role; index: number }) {
-  const meta = eraMeta[role.era];
+  const eras = role.eras.map((e) => eraMeta[e]);
+  const [meta] = eras;
   const paragraphs = role.summary.split(/\n\s*\n/);
   return (
     <li>
@@ -26,7 +27,11 @@ function TimelineItem({ role, index }: { role: Role; index: number }) {
             </div>
             <div className="flex flex-col items-end gap-2">
               <span className="font-mono text-xs font-semibold tracking-[0.14em] text-mist">{role.period}</span>
-              <EraBadge color={meta.color} label={meta.label} />
+              <div className="flex flex-wrap justify-end gap-1.5">
+                {eras.map((era) => (
+                  <EraBadge key={era.short} color={era.color} label={era.short} />
+                ))}
+              </div>
             </div>
           </div>
 
@@ -63,7 +68,7 @@ function TimelineItem({ role, index }: { role: Role; index: number }) {
 
 export default function Experience() {
   const [trackRef, barRef] = useScrollProgressRef<HTMLDivElement>();
-  const eras = [...new Set(experience.map((r) => r.era))];
+  const eras = [...new Set(experience.flatMap((r) => r.eras))];
   const years = experience.map((r) => r.period.match(/\d{4}/)?.[0] ?? "").filter(Boolean);
   const firstYear = years[years.length - 1];
   const lastYear = years[0];
