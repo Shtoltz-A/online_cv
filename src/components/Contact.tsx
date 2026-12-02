@@ -90,7 +90,7 @@ function ContactForm() {
             rows={5}
             value={form.message}
             onChange={set("message")}
-            placeholder="We have messy production ML and hard latency budgets…"
+            placeholder="We have an interesting AI project, and…"
             className={`${inputCls} resize-y`}
           />
           {errors.message && <p className="mt-1 text-xs text-alarm">{errors.message}</p>}
@@ -129,10 +129,10 @@ export default function Contact() {
       eyebrow="Contact"
       title={
         <>
-          Let's build something <span className="grad-text">that thinks.</span>
+          Let's build something <span className="grad-text">together.</span>
         </>
       }
-      lede="On mission at Orange — no hurry to change that. Still glad to talk shop about RAG, automation and messy production problems."
+      lede="On mission at Orange — no hurry to change that. Still glad to talk shop about AI projects, RAG, automation and messy production problems."
     >
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal>
@@ -158,10 +158,6 @@ export default function Contact() {
             <p className="flex items-center gap-3 text-sm text-mist">
               <MapPin size={15} className="shrink-0 text-signal" />
               {profile.location} · <span className="font-mono text-xs text-dim">{profile.tzLabel}</span>
-            </p>
-            <p className="flex items-center gap-3 text-sm text-mist">
-              <Zap size={15} className="shrink-0 text-amp" />
-              Replies within 24 hours, usually much faster
             </p>
             {profile.website && (
               <a href={profile.website} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-mist transition-colors hover:text-signal">

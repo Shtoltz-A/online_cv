@@ -39,13 +39,13 @@ export default function Skills() {
     <Section
       id="skills"
       index="03"
-      eyebrow="Capabilities"
+      eyebrow="Skills"
       title={
         <>
-          The toolkit, <span className="grad-text">no inflation.</span>
+           Professional <span className="grad-text">skills</span>
         </>
       }
-      lede="The everyday toolkit — an AI practice built on a software engineering base, with telecom domain knowledge underneath."
+      lede="AI engineering built on a solid software foundation, backed by deep telecom domain expertise and technical project management."
     >
       <div className="grid gap-5 md:grid-cols-3">
         {skillGroups.map((g, i) => (

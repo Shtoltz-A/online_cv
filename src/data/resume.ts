@@ -313,7 +313,7 @@ export const education = [
   },
   {
     school: "PROMES-CNRS Laboratory — end-of-studies engineering internship",
-    degree: "Power Electronics — 6 months, Montpellier",
+    degree: "Power Electronics and Automation intershipe — 6 months, PROMES laboratory, Perpignan",
     period: "2015",
     detail:
       "Designed an electronic board (charge controller) built around a DC-DC converter with MPPT control, and studied the different charging techniques for lead-acid batteries.",
@@ -352,7 +352,7 @@ export const interests = [
   {
     emoji: "📚",
     title: "Books",
-    text: "Classic literature and books with a philosophical bent — and long, intellectual conversations about them.",
+    text: "Classic literature and books with a philosophical bent and conversations about them.",
   },
   {
     emoji: "🧘",
@@ -367,7 +367,7 @@ export const interests = [
   {
     emoji: "🌍",
     title: "Travel",
-    text: "Continuing to explore the world — discovering new cultures and new ideas.",
+    text: "Continuing to explore the world — discovering new cultures, finding new ideas.",
   },
   {
     emoji: "🪗",

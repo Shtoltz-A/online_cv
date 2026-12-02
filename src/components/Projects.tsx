@@ -104,10 +104,10 @@ export default function Projects() {
       eyebrow="Projects"
       title={
         <>
-          Two builds, both <span className="grad-text">open source.</span>
+          Open-source tools <span className="grad-text">& experiments.</span>
         </>
       }
-      lede="An advanced multi-format RAG toolkit and a multi-agent Python→Rust translator — both fully documented on GitHub: read the code, run it, extend it."
+      lede="A growing collection of open-source AI apps, multi-agent workflows, and developer tools built from scratch."
     >
       <Reveal>
         <div className="grid gap-5 md:grid-cols-2">

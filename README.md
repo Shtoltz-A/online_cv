@@ -31,5 +31,10 @@ Or with the CLI: `npx vercel --prod`.
 
 - **Download CV** opens the browser print dialog with a dedicated clean,
   light print stylesheet — save as PDF.
+- **`npm run cv:docx`** generates a 2-page Word version
+  (`cv-andrii-dmytriiev.docx`) from `src/data/resume.ts`, styled after the
+  dark on-screen theme — see `scripts/make-cv-docx.mjs`.
+  Add `-- --light` (or run `node scripts/make-cv-docx.mjs --light`) for a
+  printable light-theme copy (`cv-andrii-dmytriiev-light.docx`).
 - **Save contact** downloads a real `.vcf` vCard generated from the data file.
 - Respects `prefers-reduced-motion`; canvas pauses off-screen / hidden tab.
