@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, FolderOpen } from "lucide-react";
+import { cn } from "@/utils/cn";
 import { Corners, GithubIcon, Reveal, Section } from "@/components/ui";
 import { profile, projects, type Project } from "@/data/resume";
 import { usePrefersReducedMotion } from "@/hooks";
@@ -10,6 +11,9 @@ const accents = {
   amp: "#ffb454",
   wave: "#c98bff",
 } as const;
+
+/** Card chip label + filter key for a project. */
+const catOf = (p: Project) => p.category ?? "AI / LLM";
 
 function ProjectCard({ p, index }: { p: Project; index: number }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -52,7 +56,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
           >
             <FolderOpen size={16} />
           </span>
-          <span className="chip">AI / ML</span>
+          <span className="chip">{catOf(p)}</span>
           <span className="ml-auto font-mono text-[11px] text-dim">{p.year}</span>
           <a
             href={p.repo}
@@ -63,15 +67,17 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
           >
             <GithubIcon size={14} />
           </a>
-          <a
-            href={p.link}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`${p.name} repository`}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-edge text-mist transition-colors hover:border-signal/60 hover:text-signal"
-          >
-            <ArrowUpRight size={14} />
-          </a>
+          {p.link && p.link !== p.repo && (
+            <a
+              href={p.link}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${p.name} live site`}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-edge text-mist transition-colors hover:border-signal/60 hover:text-signal"
+            >
+              <ArrowUpRight size={14} />
+            </a>
+          )}
         </div>
 
         <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-fog transition-colors group-hover:text-signal">
@@ -97,6 +103,13 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 }
 
 export default function Projects() {
+  const [filter, setFilter] = useState<string>("all");
+  /* Filter tabs are derived from the projects' own categories (in data order). */
+  const categories = [...new Set(projects.map(catOf))];
+  const shown = filter === "all" ? projects : projects.filter((p) => catOf(p) === filter);
+  const countFor = (c: string) =>
+    c === "all" ? projects.length : projects.filter((p) => catOf(p) === c).length;
+
   return (
     <Section
       id="projects"
@@ -104,14 +117,43 @@ export default function Projects() {
       eyebrow="Projects"
       title={
         <>
-          Open-source tools <span className="grad-text">& experiments.</span>
+          Open-source tools &<span className="grad-text"> experiments.</span>
         </>
       }
       lede="A growing collection of open-source AI apps, multi-agent workflows, and developer tools built from scratch."
     >
       <Reveal>
-        <div className="grid gap-5 md:grid-cols-2">
-          {projects.map((p, i) => (
+        <div
+          className="no-print mb-8 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {["all", ...categories].map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setFilter(c)}
+              aria-pressed={filter === c}
+              className={cn(
+                "rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-300",
+                filter === c
+                  ? "border-signal/70 bg-signal/15 text-signal shadow-[0_0_18px_-6px_rgba(56,225,255,0.6)]"
+                  : "border-edge text-mist hover:border-signal/40 hover:text-fog"
+              )}
+            >
+              {c === "all" ? "All" : c}
+              <span className="ml-1.5 opacity-60">{countFor(c)}</span>
+            </button>
+          ))}
+          <span className="mono-tag ml-auto hidden text-[10px] sm:block">
+            Showing {shown.length} / {projects.length}
+          </span>
+        </div>
+      </Reveal>
+
+      <Reveal>
+        <div key={filter} className="grid gap-5 md:grid-cols-2">
+          {shown.map((p, i) => (
             <ProjectCard key={p.id} p={p} index={i} />
           ))}
         </div>

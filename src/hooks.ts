@@ -102,25 +102,48 @@ export function useCountUp(target: number, active: boolean, duration = 1500): nu
   return value;
 }
 
-/* Scroll-spy for the fixed nav. */
+/* Scroll-spy for the fixed nav: the section that owns a horizontal line at
+   ~38% of the viewport is active. Computed on scroll (no IntersectionObserver
+   callback races), and the last section is pinned once the document is
+   scrolled to its end — short bottom sections never fail to light up.
+   While the line sits over an untracked stretch (hero, quotes interlude) the
+   previous highlight is kept, as before. */
 export function useActiveSection(ids: string[]): string {
   const [active, setActive] = useState("");
+  const key = ids.join(",");
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id);
-        }
-      },
-      { rootMargin: "-38% 0px -55% 0px", threshold: 0 }
-    );
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
-    return () => io.disconnect();
-  }, [ids]);
+    const sectionIds = key ? key.split(",") : [];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.38;
+      let next: string | null = null;
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top <= line && bottom > line) next = id;
+      }
+      const atEnd =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atEnd && sectionIds.length) next = sectionIds[sectionIds.length - 1];
+      if (next !== null) setActive(next);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("load", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("load", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [key]);
   return active;
 }
 

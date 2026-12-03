@@ -60,7 +60,7 @@ export const profile = {
   ],
 };
 
-/* Quote cards — data ready, not rendered yet. */
+/* Quote cards — rendered by the Quotes section. */
 export const funnyCards: { author: string; quote: string }[] = [
   {
     author: "René Descartes",
@@ -264,6 +264,8 @@ export interface Project {
   description: string;
   year: string;
   accent: "signal" | "pulse" | "amp" | "wave";
+  /** Category chip on the card; defaults to "AI / ML" when omitted. */
+  category?: string;
   stack: string[];
   link: string;
   repo: string;
@@ -283,7 +285,7 @@ export const projects: Project[] = [
       "LLM Reranking", "Contextual Retrieval", "Ollama", "OpenAI-compatible APIs",
       "Embeddings", "CLI", "uv",
     ],
-    link: "https://github.com/Shtoltz-A/langchain_rag",
+    link: "",
     repo: "https://github.com/Shtoltz-A/langchain_rag",
   },
   {
@@ -298,8 +300,23 @@ export const projects: Project[] = [
       "Python", "Rust", "Multi-Agent LLM", "Orchestration Engine", "Differential Testing",
       "LLM Code Review", "OpenRouter", "OpenAI SDK", "rustc",
     ],
-    link: "https://github.com/Shtoltz-A/py_to_rs_agentic",
+    link: "",
     repo: "https://github.com/Shtoltz-A/py_to_rs_agentic",
+  },
+  {
+    id: "signal-cv",
+    name: "Signal CV — Animated Online CV",
+    tagline: "This page · one HTML file · zero animation libraries",
+    description:
+      "The online CV you are reading right now: a single-page animated résumé site built from scratch — neural-network hero canvas, scramble-decode text, typed terminal, era-coded scroll timeline and a print-optimized layout.\n\nEngineered with zero animation dependencies: every effect is a hand-rolled React hook (requestAnimationFrame, canvas, IntersectionObserver). The whole site builds into one self-contained HTML file, all content comes from a single data file, and the same data feeds the print PDF, a dependency-generated Word export and a vCard.",
+    year: "2026",
+    accent: "wave",
+    category: "Web",
+    stack: [
+      "React 19", "TypeScript", "Vite 7", "Tailwind CSS v4", "Vercel",
+    ],
+    link: "",
+    repo: "https://github.com/Shtoltz-A/online_cv",
   },
 ];
 
