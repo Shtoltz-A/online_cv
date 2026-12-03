@@ -8,7 +8,7 @@ import Education from "@/components/Education";
 import Quotes from "@/components/Quotes";
 import Contact, { Footer } from "@/components/Contact";
 import { profile } from "@/data/resume";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from '@vercel/analytics/react'
 
 function Backdrop() {
   return (
